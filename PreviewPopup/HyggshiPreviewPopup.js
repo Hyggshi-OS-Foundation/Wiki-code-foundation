@@ -1,3 +1,7 @@
+/* Copyright (C) 2026 Hyggshi (Nguyễn Minh Phúc)
+ * Licensed under the GNU General Public License v3.0.
+ * See https://www.gnu.org/licenses/gpl-3.0.html */
+
 /* =========================================================
  * Hyggshi PreviewPopup v1.0.2 (Stable) - script
  * Styles live in MediaWiki:HyggshiPreviewPopup.css
