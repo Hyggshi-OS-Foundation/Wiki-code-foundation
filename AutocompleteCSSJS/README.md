@@ -30,6 +30,7 @@ Code autocomplete for the CSS and JavaScript edit pages of a MediaWiki or Fandom
 | `HyggshiAutocomplete.js` | `MediaWiki:HyggshiAutocomplete.js` |
 | `HyggshiAutocomplete.css` | `MediaWiki:HyggshiAutocomplete.css` |
 | `Common.js` | Loader snippet: add its contents to `MediaWiki:Common.js` |
+| `Full.js` | All-in-one build (CSS + JS in one file): paste into `MediaWiki:Common.js` instead of using separate pages |
 
 ## Installation
 

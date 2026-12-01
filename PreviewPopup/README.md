@@ -23,6 +23,7 @@ A lightweight hover-preview tool for MediaWiki and Fandom wikis, built for the [
 | `HyggshiPreviewPopup.js` | `MediaWiki:HyggshiPreviewPopup.js` | Script logic |
 | `HyggshiPreviewPopup.css` | `MediaWiki:HyggshiPreviewPopup.css` | Styles |
 | `Common.js` | `MediaWiki:Common.js` | Loader that imports the two files above |
+| `Full.js` | `MediaWiki:Common.js` | All-in-one build (CSS + JS in one file) |
 
 ## Installation
 
