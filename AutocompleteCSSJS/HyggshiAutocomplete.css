@@ -1,0 +1,84 @@
+/* Copyright (C) 2026 Hyggshi (Nguyễn Minh Phúc)
+ * Licensed under the GNU General Public License v3.0.
+ * See https://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * Hyggshi Autocomplete (CSS/JS) v1.0.0 - styles */
+
+.hsi-ac-list {
+    position: fixed;
+    z-index: 100001;
+    box-sizing: border-box;
+    min-width: 220px;
+    max-width: min(420px, calc(100vw - 16px));
+    max-height: 260px;
+    margin: 0;
+    padding: 4px;
+    overflow: auto;
+    list-style: none;
+
+    color: #202124;
+    background: #fff;
+    border: 1px solid #d9e0e6;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 22%);
+
+    font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+    animation: hsi-ac-in .12s ease-out;
+}
+
+.hsi-ac-list .hsi-ac-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding: 5px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.hsi-ac-list .hsi-ac-item:hover {
+    background: rgb(127 127 127 / 16%);
+}
+
+.hsi-ac-list .hsi-ac-item.hsi-ac-selected {
+    color: #fff;
+    background: #4f74f0;
+}
+
+.hsi-ac-list .hsi-ac-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hsi-ac-list .hsi-ac-kind {
+    flex: 0 0 auto;
+    font: 11px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif;
+    opacity: .65;
+}
+
+@keyframes hsi-ac-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Dark mode */
+
+html.skin-theme-clientpref-night .hsi-ac-list,
+html.theme-dark .hsi-ac-list,
+body.theme-fandomdesktop-dark .hsi-ac-list {
+    color: #e8eaed;
+    background: #20252b;
+    border-color: #424b55;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 55%);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .hsi-ac-list {
+        animation: none;
+    }
+}

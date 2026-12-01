@@ -1,0 +1,210 @@
+/* Copyright (C) 2026 Hyggshi (Nguyễn Minh Phúc)
+ * Licensed under the GNU General Public License v3.0.
+ * See https://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * Hyggshi No License Warning v1.0.0 - styles */
+
+html.hsi-nlw-open {
+    overflow: hidden;
+}
+
+/* Inline hint next to the license selector */
+
+.hsi-nlw-hint {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgb(255 170 0 / 20%);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+select.hsi-nlw-highlight {
+    outline: 3px solid #f5a300;
+    outline-offset: 2px;
+    animation: hsi-nlw-pulse 1s ease-in-out 2;
+}
+
+@keyframes hsi-nlw-pulse {
+    0%, 100% { outline-color: #f5a300; }
+    50%      { outline-color: transparent; }
+}
+
+/* Modal */
+
+.hsi-nlw-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 16px;
+    background: rgb(0 0 0 / 55%);
+    opacity: 0;
+    transition: opacity .18s ease;
+}
+
+.hsi-nlw-overlay.hsi-nlw-show {
+    opacity: 1;
+}
+
+.hsi-nlw-overlay .hsi-nlw-dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+    padding: 22px;
+
+    color: #202124;
+    background: #fff;
+    border: 1px solid #d9e0e6;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 35%);
+
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    text-align: left;
+
+    transform: translateY(12px) scale(.97);
+    transition: transform .2s cubic-bezier(.2, .8, .2, 1);
+}
+
+.hsi-nlw-overlay.hsi-nlw-show .hsi-nlw-dialog {
+    transform: none;
+}
+
+.hsi-nlw-dialog .hsi-nlw-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 10px;
+}
+
+.hsi-nlw-dialog .hsi-nlw-icon {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgb(255 170 0 / 20%);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.hsi-nlw-dialog .hsi-nlw-title {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.hsi-nlw-dialog .hsi-nlw-message {
+    margin: 0;
+}
+
+.hsi-nlw-dialog .hsi-nlw-help {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hsi-nlw-dialog .hsi-nlw-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.hsi-nlw-dialog .hsi-nlw-btn {
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter .15s ease, background-color .15s ease;
+}
+
+.hsi-nlw-dialog .hsi-nlw-btn-secondary {
+    color: inherit;
+    background: transparent;
+    border-color: rgb(127 127 127 / 45%);
+}
+
+.hsi-nlw-dialog .hsi-nlw-btn-secondary:hover {
+    background: rgb(127 127 127 / 16%);
+}
+
+.hsi-nlw-dialog .hsi-nlw-btn-primary {
+    color: #fff;
+    background: linear-gradient(90deg, #4f74f0, #a05cf0);
+}
+
+.hsi-nlw-dialog .hsi-nlw-btn-primary:hover {
+    filter: brightness(1.1);
+}
+
+.hsi-nlw-dialog .hsi-nlw-btn:focus-visible,
+.hsi-nlw-dialog .hsi-nlw-help:focus-visible {
+    outline: 2px solid #6c8cff;
+    outline-offset: 2px;
+}
+
+/* Dark mode */
+
+html.skin-theme-clientpref-night .hsi-nlw-overlay .hsi-nlw-dialog,
+html.theme-dark .hsi-nlw-overlay .hsi-nlw-dialog,
+body.theme-fandomdesktop-dark .hsi-nlw-overlay .hsi-nlw-dialog {
+    color: #e8eaed;
+    background: #20252b;
+    border-color: #424b55;
+    box-shadow: 0 20px 50px rgb(0 0 0 / 65%);
+}
+
+/* Mobile: bottom sheet */
+
+@media (max-width: 520px) {
+    .hsi-nlw-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .hsi-nlw-overlay .hsi-nlw-dialog {
+        max-width: none;
+        max-height: 85vh;
+        border-radius: 16px 16px 0 0;
+        transform: translateY(40px);
+    }
+
+    .hsi-nlw-dialog .hsi-nlw-actions {
+        flex-direction: column-reverse;
+    }
+
+    .hsi-nlw-dialog .hsi-nlw-btn {
+        width: 100%;
+    }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .hsi-nlw-overlay,
+    .hsi-nlw-overlay .hsi-nlw-dialog,
+    .hsi-nlw-dialog .hsi-nlw-btn,
+    select.hsi-nlw-highlight {
+        transition: none !important;
+        animation: none !important;
+    }
+}
