@@ -21,12 +21,13 @@ Warns people when they try to upload a file on `Special:Upload` without choosing
 |------|-----------|
 | `HyggshiNoLicenseWarning.js` | `MediaWiki:HyggshiNoLicenseWarning.js` |
 | `HyggshiNoLicenseWarning.css` | `MediaWiki:HyggshiNoLicenseWarning.css` |
+| `Common.js` | Loader snippet: add its contents to `MediaWiki:Common.js` |
 
 ## Installation
 
 1. Create `MediaWiki:HyggshiNoLicenseWarning.css` and paste `HyggshiNoLicenseWarning.css`.
 2. Create `MediaWiki:HyggshiNoLicenseWarning.js` and paste `HyggshiNoLicenseWarning.js`.
-3. Load both from `MediaWiki:Common.js`:
+3. Load both from `MediaWiki:Common.js` (the same loader is in `Common.js` in this folder):
 
 ```js
 importArticles(

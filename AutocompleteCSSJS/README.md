@@ -29,12 +29,13 @@ Code autocomplete for the CSS and JavaScript edit pages of a MediaWiki or Fandom
 |------|-----------|
 | `HyggshiAutocomplete.js` | `MediaWiki:HyggshiAutocomplete.js` |
 | `HyggshiAutocomplete.css` | `MediaWiki:HyggshiAutocomplete.css` |
+| `Common.js` | Loader snippet: add its contents to `MediaWiki:Common.js` |
 
 ## Installation
 
 1. Create `MediaWiki:HyggshiAutocomplete.css` and paste `HyggshiAutocomplete.css`.
 2. Create `MediaWiki:HyggshiAutocomplete.js` and paste `HyggshiAutocomplete.js`.
-3. Load both from `MediaWiki:Common.js`:
+3. Load both from `MediaWiki:Common.js` (the same loader is in `Common.js` in this folder):
 
 ```js
 importArticles(
