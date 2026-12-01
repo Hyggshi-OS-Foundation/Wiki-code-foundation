@@ -1,0 +1,151 @@
+/* Copyright (C) 2026 Hyggshi (Nguyễn Minh Phúc)
+ * Licensed under the GNU General Public License v3.0.
+ * See https://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * Hyggshi Link Warning v1.0.0 - styles */
+
+html.hsi-lw-open {
+    overflow: hidden;
+}
+
+.hsi-lw-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgb(0 0 0 / 55%);
+    animation: hsi-lw-fade 0.15s ease-out;
+}
+
+.hsi-lw-dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 460px;
+    padding: 20px 22px;
+    border-radius: 12px;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+    font-size: 14px;
+    line-height: 1.5;
+    animation: hsi-lw-pop 0.18s ease-out;
+}
+
+.hsi-lw-title {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: inherit;
+}
+
+.hsi-lw-body {
+    margin: 0 0 12px;
+}
+
+.hsi-lw-dest-label {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.hsi-lw-dest {
+    margin: 4px 0 12px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgb(128 128 128 / 15%);
+    word-break: break-all;
+}
+
+.hsi-lw-host {
+    display: block;
+}
+
+.hsi-lw-url {
+    display: block;
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.hsi-lw-remember {
+    display: block;
+    margin: 0 0 14px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.hsi-lw-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.hsi-lw-btn {
+    padding: 8px 16px;
+    border: 1px solid rgb(128 128 128 / 55%);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hsi-lw-btn:focus-visible {
+    outline: 3px solid #4a90e2;
+    outline-offset: 2px;
+}
+
+.hsi-lw-cancel {
+    background: #4a90e2;
+    border-color: #4a90e2;
+    color: #fff;
+}
+
+/* Dark mode */
+html.skin-theme-clientpref-night .hsi-lw-dialog,
+html.theme-dark .hsi-lw-dialog,
+body.theme-fandomdesktop-dark .hsi-lw-dialog {
+    background: #1f2430;
+    color: #e8eaf0;
+}
+
+@media (prefers-color-scheme: dark) {
+    html.skin-theme-clientpref-os .hsi-lw-dialog {
+        background: #1f2430;
+        color: #e8eaf0;
+    }
+}
+
+/* Mobile bottom sheet */
+@media (max-width: 600px) {
+    .hsi-lw-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .hsi-lw-dialog {
+        max-width: none;
+        border-radius: 14px 14px 0 0;
+        animation: hsi-lw-sheet 0.2s ease-out;
+    }
+
+    .hsi-lw-btn {
+        flex: 1;
+        padding: 12px 16px;
+    }
+}
+
+@keyframes hsi-lw-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hsi-lw-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes hsi-lw-sheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .hsi-lw-overlay,
+    .hsi-lw-dialog {
+        animation: none;
+    }
+}

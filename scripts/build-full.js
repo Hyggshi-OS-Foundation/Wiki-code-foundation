@@ -6,7 +6,8 @@ var path = require("path");
 var TOOLS = [
     { dir: "PreviewPopup", name: "HyggshiPreviewPopup" },
     { dir: "AutocompleteCSSJS", name: "HyggshiAutocomplete" },
-    { dir: "NoLicenseWarning", name: "HyggshiNoLicenseWarning" }
+    { dir: "NoLicenseWarning", name: "HyggshiNoLicenseWarning" },
+    { dir: "LinkWarning", name: "HyggshiLinkWarning" }
 ];
 
 TOOLS.forEach(function (t) {
