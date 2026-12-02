@@ -1,0 +1,105 @@
+/* Copyright (C) 2026 Hyggshi (Nguyễn Minh Phúc)
+ * Licensed under the GNU General Public License v3.0.
+ * See https://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * Hyggshi WikiCodeLint v1.0.0 - styles */
+
+.hsi-wcl-panel {
+    box-sizing: border-box;
+    margin: 8px 0;
+    border: 1px solid #c8ccd1;
+    border-left-width: 4px;
+    border-radius: 6px;
+    background: #f8f9fa;
+    color: #202122;
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.hsi-wcl-clean { border-left-color: #14866d; }
+.hsi-wcl-has-warnings { border-left-color: #edab00; }
+.hsi-wcl-has-errors { border-left-color: #d33; }
+
+.hsi-wcl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+}
+
+.hsi-wcl-toggle {
+    padding: 2px 10px;
+    border: 1px solid #a2a9b1;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.hsi-wcl-list {
+    max-height: 220px;
+    margin: 0;
+    padding: 0;
+    overflow: auto;
+    list-style: none;
+    border-top: 1px solid rgb(128 128 128 / 30%);
+}
+
+.hsi-wcl-none {
+    padding: 8px 10px;
+    opacity: 0.75;
+}
+
+.hsi-wcl-jump {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    width: 100%;
+    padding: 4px 10px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.hsi-wcl-jump:hover,
+.hsi-wcl-jump:focus-visible {
+    background: rgb(128 128 128 / 18%);
+}
+
+.hsi-wcl-pos {
+    flex: none;
+    min-width: 54px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    opacity: 0.8;
+}
+
+.hsi-wcl-sev {
+    flex: none;
+    min-width: 58px;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.hsi-wcl-error .hsi-wcl-sev { color: #d33; }
+.hsi-wcl-warning .hsi-wcl-sev { color: #b07a00; }
+.hsi-wcl-info .hsi-wcl-sev { color: #36c; }
+
+html.skin-theme-clientpref-night .hsi-wcl-panel,
+html.theme-dark .hsi-wcl-panel,
+body.theme-fandomdesktop-dark .hsi-wcl-panel {
+    background: #1f2430;
+    border-color: #424b55;
+    color: #e8eaf0;
+}
+
+html.skin-theme-clientpref-night .hsi-wcl-warning .hsi-wcl-sev,
+html.theme-dark .hsi-wcl-warning .hsi-wcl-sev,
+body.theme-fandomdesktop-dark .hsi-wcl-warning .hsi-wcl-sev { color: #f5c542; }
+
+html.skin-theme-clientpref-night .hsi-wcl-info .hsi-wcl-sev,
+html.theme-dark .hsi-wcl-info .hsi-wcl-sev,
+body.theme-fandomdesktop-dark .hsi-wcl-info .hsi-wcl-sev { color: #7aa7ff; }
