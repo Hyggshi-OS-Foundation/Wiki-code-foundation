@@ -1,0 +1,117 @@
+/* Copyright (C) 2026 Hyggshi (Nguyễn Minh Phúc)
+ * Licensed under the GNU General Public License v3.0.
+ * See https://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * Hyggshi UnsavedChangesGuard v1.0.0 - styles */
+
+.hsi-ucg-badge {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    z-index: 99998;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font: 600 12px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 25%);
+    pointer-events: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.hsi-ucg-saved {
+    background: #e6f4ee;
+    color: #0b6b4f;
+}
+
+.hsi-ucg-dirty {
+    background: #fff3cd;
+    color: #7a5600;
+}
+
+.hsi-ucg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgb(0 0 0 / 55%);
+}
+
+.hsi-ucg-dialog {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    padding: 20px 22px;
+    border-radius: 12px;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 35%);
+    font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.hsi-ucg-title {
+    margin: 0 0 8px;
+    padding: 0;
+    border: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: inherit;
+}
+
+.hsi-ucg-body { margin: 0 0 16px; }
+
+.hsi-ucg-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.hsi-ucg-btn {
+    padding: 8px 16px;
+    border: 1px solid rgb(128 128 128 / 55%);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hsi-ucg-btn:focus-visible {
+    outline: 3px solid #4a90e2;
+    outline-offset: 2px;
+}
+
+.hsi-ucg-keep {
+    background: #4a90e2;
+    border-color: #4a90e2;
+    color: #fff;
+}
+
+.hsi-ucg-leave { color: #c0392b; }
+
+html.skin-theme-clientpref-night .hsi-ucg-dialog,
+html.theme-dark .hsi-ucg-dialog,
+body.theme-fandomdesktop-dark .hsi-ucg-dialog {
+    background: #1f2430;
+    color: #e8eaf0;
+}
+
+html.skin-theme-clientpref-night .hsi-ucg-saved,
+html.theme-dark .hsi-ucg-saved,
+body.theme-fandomdesktop-dark .hsi-ucg-saved { background: #123d31; color: #8be0c0; }
+
+html.skin-theme-clientpref-night .hsi-ucg-dirty,
+html.theme-dark .hsi-ucg-dirty,
+body.theme-fandomdesktop-dark .hsi-ucg-dirty { background: #4a3a05; color: #ffd866; }
+
+@media (max-width: 600px) {
+    .hsi-ucg-overlay { align-items: flex-end; padding: 0; }
+    .hsi-ucg-dialog { max-width: none; border-radius: 14px 14px 0 0; }
+    .hsi-ucg-btn { flex: 1; padding: 12px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hsi-ucg-badge { transition: none; }
+}

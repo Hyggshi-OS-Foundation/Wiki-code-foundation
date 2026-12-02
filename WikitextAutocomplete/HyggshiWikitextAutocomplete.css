@@ -1,0 +1,75 @@
+/* Copyright (C) 2026 Hyggshi (Nguyễn Minh Phúc)
+ * Licensed under the GNU General Public License v3.0.
+ * See https://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * Hyggshi WikitextAutocomplete v1.0.0 - styles */
+
+.hsi-wta-list {
+    position: fixed;
+    z-index: 100001;
+    box-sizing: border-box;
+    min-width: 240px;
+    max-width: min(440px, calc(100vw - 16px));
+    max-height: 260px;
+    margin: 0;
+    padding: 4px;
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid #c8ccd1;
+    border-radius: 8px;
+    background: #fff;
+    color: #202122;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+    font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.hsi-wta-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 5px 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.hsi-wta-active { background: #dbe8ff; }
+
+.hsi-wta-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hsi-wta-tag {
+    flex: none;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgb(128 128 128 / 20%);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.hsi-wta-tag-template { background: #e1f0ff; color: #155a9c; }
+.hsi-wta-tag-param { background: #e8f6e8; color: #1c6b2c; }
+.hsi-wta-tag-category { background: #fff0d6; color: #8a5a00; }
+.hsi-wta-tag-namespace { background: #f0e6ff; color: #5a2d9c; }
+.hsi-wta-tag-magic { background: #fde7ee; color: #a3204f; }
+
+html.skin-theme-clientpref-night .hsi-wta-list,
+html.theme-dark .hsi-wta-list,
+body.theme-fandomdesktop-dark .hsi-wta-list {
+    background: #1f2430;
+    border-color: #424b55;
+    color: #e8eaf0;
+}
+
+html.skin-theme-clientpref-night .hsi-wta-active,
+html.theme-dark .hsi-wta-active,
+body.theme-fandomdesktop-dark .hsi-wta-active { background: #2c3a5c; }
+
+@media (prefers-reduced-motion: reduce) {
+    .hsi-wta-list { scroll-behavior: auto; }
+}
