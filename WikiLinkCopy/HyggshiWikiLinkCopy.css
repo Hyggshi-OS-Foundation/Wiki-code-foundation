@@ -1,0 +1,123 @@
+/* Copyright (C) 2026 Hyggshi (Nguyễn Minh Phúc)
+ * Licensed under the GNU General Public License v3.0.
+ * See https://www.gnu.org/licenses/gpl-3.0.html
+ *
+ * Hyggshi WikiLinkCopy v1.0.0 - styles */
+
+.hsi-wlc-wrap {
+    position: relative;
+    display: inline-block;
+    margin-left: 12px;
+    vertical-align: middle;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.hsi-wlc-button {
+    padding: 3px 10px;
+    border: 1px solid rgb(128 128 128 / 55%);
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.hsi-wlc-button:hover { background: rgb(128 128 128 / 15%); }
+
+.hsi-wlc-button:focus-visible,
+.hsi-wlc-item:focus-visible {
+    outline: 3px solid #4a90e2;
+    outline-offset: 1px;
+}
+
+.hsi-wlc-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 100000;
+    box-sizing: border-box;
+    width: 320px;
+    max-width: calc(100vw - 24px);
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    border: 1px solid #c8ccd1;
+    border-radius: 10px;
+    background: #fff;
+    color: #202122;
+    box-shadow: 0 8px 26px rgb(0 0 0 / 22%);
+}
+
+.hsi-wlc-li { margin: 0; padding: 0; }
+
+.hsi-wlc-item {
+    display: block;
+    width: 100%;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.hsi-wlc-item:hover { background: rgb(128 128 128 / 16%); }
+
+.hsi-wlc-label { display: block; font-weight: 600; }
+
+.hsi-wlc-preview {
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 11px;
+    opacity: 0.7;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hsi-wlc-hint {
+    padding: 6px 10px 4px;
+    font-size: 11px;
+    opacity: 0.65;
+}
+
+.hsi-wlc-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 100001;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: #202122;
+    color: #fff;
+    font: 600 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+}
+
+.hsi-wlc-toast.hsi-wlc-show { opacity: 1; transform: translate(-50%, 0); }
+.hsi-wlc-toast.hsi-wlc-error { background: #b32424; }
+
+html.skin-theme-clientpref-night .hsi-wlc-menu,
+html.theme-dark .hsi-wlc-menu,
+body.theme-fandomdesktop-dark .hsi-wlc-menu {
+    background: #1f2430;
+    border-color: #424b55;
+    color: #e8eaf0;
+}
+
+html.skin-theme-clientpref-night .hsi-wlc-toast,
+html.theme-dark .hsi-wlc-toast,
+body.theme-fandomdesktop-dark .hsi-wlc-toast { background: #e8eaf0; color: #111; }
+
+@media (prefers-reduced-motion: reduce) {
+    .hsi-wlc-toast { transition: none; }
+}

@@ -2,7 +2,7 @@
 
 A lightweight hover-preview tool for MediaWiki and Fandom wikis, built for the [Hyggshi OS Wiki](https://hyggshi-os.fandom.com). Hover over an internal link to see a small popup with the page's thumbnail and a short description, without leaving the current page.
 
-**Current version:** v1.0.2 (Stable)
+**Current version:** v1.0.3 (Stable)
 
 ## Features
 
@@ -31,7 +31,7 @@ A lightweight hover-preview tool for MediaWiki and Fandom wikis, built for the [
 2. Create `MediaWiki:HyggshiPreviewPopup.js` and paste the contents of `HyggshiPreviewPopup.js`.
 3. Add the contents of `Common.js` to `MediaWiki:Common.js`.
 4. Hard-reload the wiki (Ctrl+Shift+R). The browser console should show:
-   `[Hyggshi PreviewPopup] Initialized successfully (v1.0.2)`
+   `[Hyggshi PreviewPopup] Initialized successfully (v1.0.3)`
 
 > On Fandom, custom JavaScript must be approved by Fandom's review team before it is visible to all readers. Until then it only runs for you in test mode.
 
@@ -100,6 +100,7 @@ The script calls the MediaWiki API (`action=query` with `extracts` and `pageimag
 | v1.0.0 | Stable release |
 | v1.0.1 | Width config, touch handling, API errors, `destroy()`, keyboard and ARIA support |
 | v1.0.2 | JS and CSS split into separate files |
+| v1.0.3 | Fix: no popup on the wiki logo, navigation, table of contents ("Contents") or edit links; "[edit]" and "Contents" removed from previews. New config: `contentSelector`, `ignoreSelector` |
 
 ## License
 

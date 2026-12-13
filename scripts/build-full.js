@@ -7,7 +7,13 @@ var TOOLS = [
     { dir: "PreviewPopup", name: "HyggshiPreviewPopup" },
     { dir: "AutocompleteCSSJS", name: "HyggshiAutocomplete" },
     { dir: "NoLicenseWarning", name: "HyggshiNoLicenseWarning" },
-    { dir: "LinkWarning", name: "HyggshiLinkWarning" }
+    { dir: "LinkWarning", name: "HyggshiLinkWarning" },
+    { dir: "WikitextAutocomplete", name: "HyggshiWikitextAutocomplete" },
+    { dir: "BrokenLinkChecker", name: "HyggshiBrokenLinkChecker" },
+    { dir: "WikiCodeLint", name: "HyggshiWikiCodeLint" },
+    { dir: "UnsavedChangesGuard", name: "HyggshiUnsavedChangesGuard" },
+    { dir: "WikiPageAudit", name: "HyggshiWikiPageAudit" },
+    { dir: "WikiLinkCopy", name: "HyggshiWikiLinkCopy" }
 ];
 
 TOOLS.forEach(function (t) {

@@ -3,7 +3,7 @@
  * See https://www.gnu.org/licenses/gpl-3.0.html */
 
 /* =========================================================
- * Hyggshi PreviewPopup v1.0.2 (Stable) - script
+ * Hyggshi PreviewPopup v1.0.3 (Stable) - script
  * Styles live in MediaWiki:HyggshiPreviewPopup.css
  *
  * | Version | Feature                       |
@@ -17,6 +17,7 @@
  * | v1.0.0  | Stable release                |
  * | v1.0.1  | Width config, touch, API errors, destroy(), a11y |
  * | v1.0.2  | JS and CSS split into separate pages |
+ * | v1.0.3  | No popup on logo, nav, TOC or edit links; cleaner extracts |
  *
  * Optional config (put BEFORE the loader in Common.js):
  *   window.HyggshiPreviewPopupConfig = { hoverDelay: 250, width: 380 };
@@ -24,7 +25,7 @@
 (function () {
     "use strict";
 
-    var VERSION = "1.0.2";
+    var VERSION = "1.0.3";
 
     if (window.HyggshiPreviewPopup) {
         return;
@@ -62,7 +63,16 @@
         fallbackMaxChars: 280,
         cacheTtlMs: 10 * 60 * 1000,
         useSessionCache: true,
-        enableMobile: true
+        enableMobile: true,
+        // Only links inside these containers get a preview.
+        contentSelector: "#mw-content-text, .page-content, .mw-body-content, #content",
+        // Links inside these are never previewed (logo, navigation, TOC, edit links...).
+        ignoreSelector: [
+            ".mw-editsection", ".toc", "#toc", ".mw-toc", "#mw-toc-heading",
+            ".fandom-community-header", ".global-navigation", ".fandom-sticky-header",
+            ".page-header", ".page-footer", ".wiki-tools", ".mw-indicators",
+            "header", "nav", "[role=navigation]", ".hsi-preview-ignore"
+        ].join(", ")
     };
 
     function merge(base, extra) {
@@ -178,6 +188,25 @@
 
     /* ---------- Helpers ---------- */
 
+    function isPreviewableLocation(link) {
+        if (CONFIG.ignoreSelector && link.closest(CONFIG.ignoreSelector)) {
+            return false;
+        }
+        if (CONFIG.contentSelector && !link.closest(CONFIG.contentSelector)) {
+            return false;
+        }
+        return true;
+    }
+
+    // Removes leftovers such as "Contents" and "[edit]" from extracted text.
+    function cleanExtract(text) {
+        return String(text || "")
+            .replace(/\[\s*(edit|sửa|chỉnh sửa|edit source)\s*\]/gi, "")
+            .replace(/^\s*(Contents|Mục lục)\s+(?=\S)/i, "")
+            .replace(/[ \t]+/g, " ")
+            .trim();
+    }
+
     function getTitleFromLink(link) {
         if (!link || !link.href) {
             return "";
@@ -225,6 +254,18 @@
 
         var action = url.searchParams.get("action");
         if (action && action !== "view") {
+            return "";
+        }
+        if (url.searchParams.get("veaction") || url.searchParams.get("section")) {
+            return "";
+        }
+
+        // In-page anchors (for example the table of contents) are not page previews.
+        if (url.hash && path === window.location.pathname) {
+            return "";
+        }
+
+        if (!isPreviewableLocation(link)) {
             return "";
         }
 
@@ -472,7 +513,7 @@
                                 .substring(0, CONFIG.fallbackMaxChars)
                                 .replace(/\s+\S*$/, "") + "\u2026";
                         }
-                        return text;
+                        return cleanExtract(text);
                     }
                 }
 
@@ -524,7 +565,7 @@
 
                 var result = {
                     title: page.title || title,
-                    extract: (page.extract || "").trim(),
+                    extract: cleanExtract(page.extract),
                     thumbnail: page.thumbnail ? page.thumbnail.source : null
                 };
 
